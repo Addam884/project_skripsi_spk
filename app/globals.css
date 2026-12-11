@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Tipografi */
+  --font-heading: var(--font-heading), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+
+  /* Palet Monokromatik Bersih */
+  --color-canvas: #F8FAFC;      /* Latar halaman (slate-50) */
+  --color-surface: #FFFFFF;     /* Latar kartu */
+  --color-ink: #0F172A;         /* Teks utama & border tegas (slate-900) */
+  --color-muted: #475569;       /* Teks sekunder (slate-600) */
+  --color-line: #E2E8F0;        /* Garis pemisah halus (slate-200) */
+
+  /* Satu Warna Aksen Tunggal (Cobalt Tech) */
+  --color-accent: #0052CC;
+  --color-accent-hover: #0043A8;
+  --color-accent-soft: #EFF6FF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Skala proporsi layar desktop besar agar penuh di zoom 100% */
+@media (min-width: 1280px) {
+  html {
+    font-size: 17px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1536px) {
+  html {
+    font-size: 18px;
+  }
 }
