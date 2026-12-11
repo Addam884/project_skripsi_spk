@@ -1,21 +1,7 @@
-export interface CareerPreview {
-  rank: string;
-  role: string;
-  score: number; // skala 0.00 - 1.00
-  isTop?: boolean;
-}
-
 export interface CriteriaWeight {
   label: string;
   percentage: number;
 }
-
-export const HERO_PREVIEW_DATA: CareerPreview[] = [
-  { rank: "01", role: "Frontend Developer", score: 0.884, isTop: true },
-  { rank: "02", role: "Backend Developer", score: 0.812 },
-  { rank: "03", role: "Full Stack Developer", score: 0.765 },
-  { rank: "04", role: "Quality Assurance", score: 0.710 },
-];
 
 export const CRITERIA_WEIGHTS: CriteriaWeight[] = [
   { label: "MINAT", percentage: 45 },
@@ -149,27 +135,5 @@ export const SYSTEM_STEPS: SystemStep[] = [
     title: "Hasil Rekomendasi Karier",
     description:
       "Dapatkan peringkat jalur karier beserta profil spesialisasi yang paling sesuai.",
-  },
-];
-
-export const SAW_RANKING_PREVIEW: SawRankingPreview[] = [
-  {
-    rank: "01",
-    role: "Frontend Developer",
-    subtitle: "Kesesuaian tertinggi pada aspek Minat & UI/UX",
-    score: 0.884,
-    isTop: true,
-  },
-  {
-    rank: "02",
-    role: "Backend Developer",
-    subtitle: "Kesesuaian kuat pada logika & pemrosesan data",
-    score: 0.812,
-  },
-  {
-    rank: "03",
-    role: "Full Stack Developer",
-    subtitle: "Keseimbangan skor lintas seluruh kriteria",
-    score: 0.765,
   },
 ];

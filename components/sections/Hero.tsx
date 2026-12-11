@@ -9,6 +9,7 @@ import {
   Server,
   Layers,
   ShieldCheck,
+  GitBranch,
   RotateCcw,
   Award,
 } from "lucide-react";
@@ -25,7 +26,7 @@ interface CareerMatrix {
   };
 }
 
-// Matriks dasar dibuat kontras agar perubahan peringkat terasa nyata saat slider digeser
+// 5 Alternatif sesuai dengan Indeks Jalur Karier
 const CAREERS: CareerMatrix[] = [
   {
     id: "frontend",
@@ -54,6 +55,13 @@ const CAREERS: CareerMatrix[] = [
     tag: "Pengujian & Kualitas",
     icon: <ShieldCheck className="h-4 w-4" />,
     scores: { minat: 2, potensi: 3, softSkill: 5 },
+  },
+  {
+    id: "system-analyst",
+    role: "System Analyst",
+    tag: "Pemodelan & Spesifikasi",
+    icon: <GitBranch className="h-4 w-4" />,
+    scores: { minat: 3, potensi: 4, softSkill: 5 },
   },
 ];
 
@@ -112,8 +120,7 @@ export default function Hero() {
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="lg:col-span-6"
         >
-
-          <h1 className="mt-6 font-heading text-4xl leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="font-heading text-4xl leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
             Tentukan Spesialisasi{" "}
             <span className="text-accent">Karier IT</span> Secara Terukur.
           </h1>
@@ -139,12 +146,12 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
 
-            <Link
+            <a
               href="#jalur-karier"
               className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-slate-50 active:translate-y-[1px]"
             >
               Lihat 5 Jalur Karier
-            </Link>
+            </a>
           </div>
 
           {/* Baris Metrik Penyeimbang Kolom Kiri */}
@@ -194,8 +201,8 @@ export default function Hero() {
               </button>
             </div>
 
-            {/* Daftar Peringkat Animasi Real-Time */}
-            <div className="mt-5 space-y-2.5">
+            {/* Daftar Peringkat 5 Jalur Karier Real-Time */}
+            <div className="mt-5 space-y-2">
               <AnimatePresence>
                 {rankedCareers.map((item, index) => {
                   const isFirst = index === 0;
@@ -210,14 +217,14 @@ export default function Hero() {
                         stiffness: 450,
                         damping: 32,
                       }}
-                      className={`rounded-xl border p-3.5 transition-colors ${
+                      className={`rounded-xl border p-3 transition-colors ${
                         isFirst
                           ? "border-accent/40 bg-accent-soft/70"
                           : "border-line bg-canvas/50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2.5">
                           <span
                             className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-xs font-bold ${
                               isFirst
@@ -265,7 +272,7 @@ export default function Hero() {
                       </div>
 
                       {/* Progress Bar */}
-                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                         <motion.div
                           className={`h-full rounded-full ${
                             isFirst ? "bg-accent" : "bg-slate-600"
@@ -285,7 +292,7 @@ export default function Hero() {
             </div>
 
             {/* Kontrol Slider Interaktif */}
-            <div className="mt-6 rounded-xl border border-line bg-canvas p-4">
+            <div className="mt-5 rounded-xl border border-line bg-canvas p-4">
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-xs font-semibold text-ink">
                   Geser Prioritas Kriteria:

@@ -18,6 +18,11 @@
   --color-accent-soft: #EFF6FF;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
 /* Skala proporsi layar desktop besar agar penuh di zoom 100% */
 @media (min-width: 1280px) {
   html {
