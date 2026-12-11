@@ -22,7 +22,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     description:
       "Lengkapi kuesioner terstruktur mengenai preferensi kerja, ketertarikan teknis, dan gaya kolaborasi Anda.",
     artifactLabel: "Contoh Payload Kuesioner",
-    artifactCode: "Minat UI/Visual: 5/5  •  Logika API: 3/5  •  Testing: 3/5",
+    artifactCode: "Minat UI/Visual: 5/5 • Logika API: 3/5 • Testing: 3/5",
     artifactNote: "Skala penilaian kuantitatif 1–5 pada setiap indikator pertanyaan.",
   },
   {
@@ -32,7 +32,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     description:
       "Sistem mengonversi jawaban Anda menjadi matriks keputusan (X) berdasarkan tiga kriteria utama.",
     artifactLabel: "Matriks Keputusan Awal (Xᵢⱼ)",
-    artifactCode: "C1 (Minat) = 5.0  |  C2 (Potensi) = 3.0  |  C3 (Soft Skill) = 3.0",
+    artifactCode: "C1 (Minat) = 5.0 | C2 (Potensi) = 3.0 | C3 (Soft Skill) = 3.0",
     artifactNote: "Seluruh kriteria dikategorikan sebagai atribut keuntungan (Benefit).",
   },
   {
@@ -52,7 +52,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     description:
       "Alternatif diurutkan dari nilai preferensi (Vᵢ) tertinggi untuk menentukan spesialisasi paling optimal.",
     artifactLabel: "Output Perankingan Akhir",
-    artifactCode: "#01 Frontend Developer (V₁ = 0.780)  →  Rekomendasi Utama",
+    artifactCode: "#01 Frontend Developer (V₁ = 0.780) → Rekomendasi Utama",
     artifactNote: "Dilengkapi rincian profil kompetensi dan fokus teknologi terkait.",
   },
 ];
@@ -64,27 +64,27 @@ export default function HowItWorks() {
   return (
     <section
       id="alur-kerja"
-      className="border-t border-line bg-canvas py-20 lg:py-28"
+      className="border-t border-line bg-canvas py-16 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header Section */}
-        <div className="flex flex-col justify-between gap-4 pb-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3 pb-8 sm:gap-4 sm:pb-12 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-xs font-semibold tracking-widest text-accent uppercase">
               ALUR METODOLOGI
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold text-ink sm:text-4xl">
+            <h2 className="mt-2 font-heading text-2xl font-bold text-ink sm:text-4xl">
               Cara Kerja Sistem
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted">
-            Klik setiap tahapan di bawah untuk melihat bagaimana data masukan
+            Ketuk setiap tahapan di bawah untuk melihat bagaimana data masukan
             Anda diproses menjadi keputusan akhir.
           </p>
         </div>
 
-        {/* Grid 4 Langkah dengan Konektor Pipeline */}
-        <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Grid 4 Langkah */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {PIPELINE_STEPS.map((step, index) => {
             const isActive = activeIndex === index;
 
@@ -93,14 +93,13 @@ export default function HowItWorks() {
                 key={step.number}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`group relative flex flex-col justify-between rounded-xl border p-6 text-left transition-all ${
+                className={`group flex flex-col justify-between rounded-xl border p-5 text-left transition-all sm:p-6 ${
                   isActive
                     ? "border-accent bg-surface shadow-md shadow-slate-900/5"
                     : "border-line bg-surface/60 hover:border-slate-300 hover:bg-surface"
                 }`}
               >
                 <div>
-                  {/* Baris Atas: Nomor & Tag Fase */}
                   <div className="flex items-center justify-between">
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors ${
@@ -121,17 +120,15 @@ export default function HowItWorks() {
                     </span>
                   </div>
 
-                  {/* Judul & Deskripsi */}
-                  <h3 className="mt-5 font-heading text-lg font-bold text-ink">
+                  <h3 className="mt-4 font-heading text-base font-bold text-ink sm:mt-5 sm:text-lg">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">
                     {step.description}
                   </p>
                 </div>
 
-                {/* Indikator Aktif di Bawah Kartu */}
-                <div className="mt-6 flex items-center gap-1.5 pt-2 font-mono text-xs font-semibold">
+                <div className="mt-5 flex items-center gap-1.5 pt-2 font-mono text-xs font-semibold sm:mt-6">
                   {isActive ? (
                     <span className="inline-flex items-center gap-1.5 text-accent">
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -150,7 +147,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Panel Inspeksi Data Tahap Terpilih */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-surface p-6 lg:px-8">
+        <div className="mt-5 rounded-xl border border-slate-200 bg-surface p-4 sm:mt-6 sm:p-6 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep.number}
@@ -161,7 +158,7 @@ export default function HowItWorks() {
               className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center"
             >
               <div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-bold text-accent">
                     TAHAP {currentStep.number}
                   </span>
@@ -175,8 +172,7 @@ export default function HowItWorks() {
                 </p>
               </div>
 
-              {/* Kotak Kode / Output Matematis */}
-              <div className="rounded-lg border border-line bg-canvas px-4 py-3 font-mono text-xs font-semibold text-ink sm:text-sm">
+              <div className="overflow-x-auto rounded-lg border border-line bg-canvas px-3.5 py-2.5 font-mono text-xs font-semibold whitespace-nowrap text-ink sm:px-4 sm:py-3 sm:text-sm">
                 {currentStep.artifactCode}
               </div>
             </motion.div>

@@ -26,7 +26,6 @@ interface CareerMatrix {
   };
 }
 
-// 5 Alternatif sesuai dengan Indeks Jalur Karier
 const CAREERS: CareerMatrix[] = [
   {
     id: "frontend",
@@ -100,9 +99,8 @@ export default function Hero() {
   return (
     <section
       id="beranda"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-12 lg:py-16"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-10 sm:py-14 lg:py-16"
     >
-      {/* Grid Halus di Latar Belakang */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.45]"
         style={{
@@ -112,35 +110,34 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 px-8 lg:grid-cols-12 lg:px-12">
-        {/* Kolom Kiri: Headline, CTA & Ringkasan Metrik (6 kolom) */}
+      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+        {/* Kolom Kiri */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="lg:col-span-6"
         >
-          <h1 className="font-heading text-4xl leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="font-heading text-3xl leading-[1.15] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
             Tentukan Spesialisasi{" "}
             <span className="text-accent">Karier IT</span> Secara Terukur.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
             Evaluasi keselarasan antara minat, potensi teknis, dan{" "}
             <span className="font-medium text-ink">soft skill</span> melalui
             pemodelan matriks keputusan berbasis{" "}
             <strong className="font-semibold text-ink">
               Simple Additive Weighting (SAW)
             </strong>
-            . Uji perubahan bobot secara langsung pada panel simulasi di
-            samping.
+            . Uji perubahan bobot secara langsung pada panel simulasi.
           </p>
 
-          {/* Tombol Aksi */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          {/* Tombol Aksi Full-Width di Mobile */}
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
             <Link
               href="/mulai"
-              className="group inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-hover active:translate-y-[1px]"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-hover active:translate-y-[1px] sm:w-auto"
             >
               <span>Mulai Penilaian</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -148,44 +145,55 @@ export default function Hero() {
 
             <a
               href="#jalur-karier"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-slate-50 active:translate-y-[1px]"
+              className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-slate-50 active:translate-y-[1px] sm:w-auto"
             >
               Lihat 5 Jalur Karier
             </a>
           </div>
 
-          {/* Baris Metrik Penyeimbang Kolom Kiri */}
-          <div className="mt-10 grid max-w-md grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 pt-6">
-            <div className="pr-4">
-              <p className="font-heading text-2xl font-bold text-ink">5</p>
-              <p className="mt-0.5 text-xs text-muted">Spesialisasi Peran</p>
+          {/* Baris Metrik */}
+          <div className="mt-8 grid max-w-md grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 pt-5 sm:mt-10 sm:pt-6">
+            <div className="pr-3 sm:pr-4">
+              <p className="font-heading text-xl font-bold text-ink sm:text-2xl">
+                5
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
+                Spesialisasi Peran
+              </p>
             </div>
-            <div className="px-4">
-              <p className="font-heading text-2xl font-bold text-ink">3</p>
-              <p className="mt-0.5 text-xs text-muted">Kriteria Penilaian</p>
+            <div className="px-3 sm:px-4">
+              <p className="font-heading text-xl font-bold text-ink sm:text-2xl">
+                3
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
+                Kriteria Penilaian
+              </p>
             </div>
-            <div className="pl-4">
-              <p className="font-heading text-2xl font-bold text-accent">SAW</p>
-              <p className="mt-0.5 text-xs text-muted">Normalisasi Bobot</p>
+            <div className="pl-3 sm:pl-4">
+              <p className="font-heading text-xl font-bold text-accent sm:text-2xl">
+                SAW
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
+                Normalisasi Bobot
+              </p>
             </div>
           </div>
         </motion.div>
 
-        {/* Kolom Kanan: Kartu Simulasi Interaktif (6 kolom) */}
+        {/* Kolom Kanan: Kartu Simulasi Interaktif */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.08 }}
           className="lg:col-span-6"
         >
-          <div className="rounded-2xl border border-slate-200/90 bg-surface p-6 shadow-lg shadow-slate-900/5 sm:p-7">
-            {/* Header Kartu */}
-            <div className="flex items-center justify-between border-b border-line pb-4">
+          <div className="rounded-2xl border border-slate-200/90 bg-surface p-4 shadow-lg shadow-slate-900/5 sm:p-7">
+            <div className="flex items-center justify-between gap-2 border-b border-line pb-4">
               <div>
-                <span className="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+                <span className="font-mono text-[10px] font-semibold tracking-wider text-accent uppercase sm:text-[11px]">
                   SIMULASI INTERAKTIF
                 </span>
-                <h2 className="mt-0.5 font-heading text-xl font-bold text-ink">
+                <h2 className="mt-0.5 font-heading text-lg font-bold text-ink sm:text-xl">
                   Peringkat Preferensi (Vᵢ)
                 </h2>
               </div>
@@ -194,15 +202,15 @@ export default function Hero() {
                 type="button"
                 onClick={handleReset}
                 title="Kembalikan bobot awal"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-canvas px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-canvas px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-slate-400 hover:text-ink sm:px-3"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Atur Ulang</span>
+                <span>Reset</span>
               </button>
             </div>
 
-            {/* Daftar Peringkat 5 Jalur Karier Real-Time */}
-            <div className="mt-5 space-y-2">
+            {/* Daftar Peringkat */}
+            <div className="mt-4 space-y-2 sm:mt-5">
               <AnimatePresence>
                 {rankedCareers.map((item, index) => {
                   const isFirst = index === 0;
@@ -217,16 +225,16 @@ export default function Hero() {
                         stiffness: 450,
                         damping: 32,
                       }}
-                      className={`rounded-xl border p-3 transition-colors ${
+                      className={`rounded-xl border p-2.5 transition-colors sm:p-3 ${
                         isFirst
                           ? "border-accent/40 bg-accent-soft/70"
                           : "border-line bg-canvas/50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
                           <span
-                            className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-xs font-bold ${
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold sm:text-xs ${
                               isFirst
                                 ? "bg-accent text-white"
                                 : "border border-slate-200 bg-white text-muted"
@@ -236,33 +244,35 @@ export default function Hero() {
                           </span>
 
                           <span
-                            className={isFirst ? "text-accent" : "text-muted"}
+                            className={`shrink-0 ${
+                              isFirst ? "text-accent" : "text-muted"
+                            }`}
                           >
                             {item.icon}
                           </span>
 
                           <span
-                            className={`text-sm font-bold ${
+                            className={`truncate text-xs font-bold sm:text-sm ${
                               isFirst ? "text-ink" : "text-slate-700"
                             }`}
                           >
                             {item.role}
                           </span>
 
-                          <span className="hidden rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-[11px] font-medium text-muted sm:inline-block">
+                          <span className="hidden rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-[11px] font-medium text-muted xl:inline-block">
                             {item.tag}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                           {isFirst && (
-                            <span className="hidden items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-semibold text-accent md:inline-flex">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-semibold text-accent sm:text-[11px]">
                               <Award className="h-3 w-3" />
-                              Terbaik
+                              <span className="hidden sm:inline">Terbaik</span>
                             </span>
                           )}
                           <span
-                            className={`font-mono text-sm font-bold tabular-nums ${
+                            className={`font-mono text-xs font-bold tabular-nums sm:text-sm ${
                               isFirst ? "text-accent" : "text-muted"
                             }`}
                           >
@@ -271,7 +281,6 @@ export default function Hero() {
                         </div>
                       </div>
 
-                      {/* Progress Bar */}
                       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                         <motion.div
                           className={`h-full rounded-full ${
@@ -291,21 +300,20 @@ export default function Hero() {
               </AnimatePresence>
             </div>
 
-            {/* Kontrol Slider Interaktif */}
-            <div className="mt-5 rounded-xl border border-line bg-canvas p-4">
-              <div className="mb-3 flex items-center justify-between">
+            {/* Kontrol Slider */}
+            <div className="mt-4 rounded-xl border border-line bg-canvas p-3.5 sm:mt-5 sm:p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-1">
                 <p className="text-xs font-semibold text-ink">
                   Geser Prioritas Kriteria:
                 </p>
-                <span className="font-mono text-[11px] text-muted">
+                <span className="font-mono text-[10px] text-muted sm:text-[11px]">
                   Normalisasi Otomatis (∑W = 1)
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {/* Slider Minat */}
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4">
                 <div>
-                  <div className="mb-1.5 flex justify-between text-xs font-semibold">
+                  <div className="mb-1 flex justify-between text-xs font-semibold">
                     <span className="text-slate-700">Minat</span>
                     <span className="font-mono text-accent">
                       {userInput.minat}
@@ -322,13 +330,12 @@ export default function Hero() {
                         minat: Number(e.target.value),
                       })
                     }
-                    className="h-1.5 w-full cursor-pointer accent-accent"
+                    className="h-2 w-full cursor-pointer accent-accent sm:h-1.5"
                   />
                 </div>
 
-                {/* Slider Potensi */}
                 <div>
-                  <div className="mb-1.5 flex justify-between text-xs font-semibold">
+                  <div className="mb-1 flex justify-between text-xs font-semibold">
                     <span className="text-slate-700">Potensi</span>
                     <span className="font-mono text-accent">
                       {userInput.potensi}
@@ -345,13 +352,12 @@ export default function Hero() {
                         potensi: Number(e.target.value),
                       })
                     }
-                    className="h-1.5 w-full cursor-pointer accent-accent"
+                    className="h-2 w-full cursor-pointer accent-accent sm:h-1.5"
                   />
                 </div>
 
-                {/* Slider Soft Skill */}
                 <div>
-                  <div className="mb-1.5 flex justify-between text-xs font-semibold">
+                  <div className="mb-1 flex justify-between text-xs font-semibold">
                     <span className="text-slate-700">Soft Skill</span>
                     <span className="font-mono text-accent">
                       {userInput.softSkill}
@@ -368,7 +374,7 @@ export default function Hero() {
                         softSkill: Number(e.target.value),
                       })
                     }
-                    className="h-1.5 w-full cursor-pointer accent-accent"
+                    className="h-2 w-full cursor-pointer accent-accent sm:h-1.5"
                   />
                 </div>
               </div>

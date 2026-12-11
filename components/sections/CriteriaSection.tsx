@@ -93,16 +93,16 @@ export default function CriteriaSection() {
   return (
     <section
       id="kriteria"
-      className="border-t border-line bg-surface py-20 lg:py-28"
+      className="border-t border-line bg-surface py-16 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header & Bar Proporsi Bobot */}
-        <div className="grid grid-cols-1 gap-8 pb-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-6 pb-8 sm:gap-8 sm:pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <p className="font-mono text-xs font-semibold tracking-widest text-accent uppercase">
               PARAMETER & PEMBOBOTAN
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold text-ink sm:text-4xl">
+            <h2 className="mt-2 font-heading text-2xl font-bold text-ink sm:text-4xl">
               Kriteria Penilaian
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
@@ -113,9 +113,8 @@ export default function CriteriaSection() {
             </p>
           </div>
 
-          {/* Visualisasi Segmented Bar Bobot */}
           <div className="lg:col-span-6">
-            <div className="rounded-xl border border-line bg-canvas p-5">
+            <div className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
               <div className="mb-2.5 flex items-center justify-between text-xs">
                 <span className="font-semibold text-ink">
                   Distribusi Bobot Keputusan
@@ -123,7 +122,6 @@ export default function CriteriaSection() {
                 <span className="font-mono text-muted">Total: 100%</span>
               </div>
 
-              {/* Stacked Bar Monokrom + Aksen */}
               <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200 p-0.5">
                 <div
                   style={{ width: "45%" }}
@@ -142,8 +140,7 @@ export default function CriteriaSection() {
                 />
               </div>
 
-              {/* Legend */}
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs">
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-xs bg-accent" />
                   <span className="font-medium text-ink">Minat (45%)</span>
@@ -163,8 +160,8 @@ export default function CriteriaSection() {
           </div>
         </div>
 
-        {/* Grid 3 Kartu Tidak Simetris */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Grid 3 Kartu */}
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
           {CRITERIA_DATA.map((item) => {
             const isSelected = selectedCriterion === item.id;
 
@@ -180,7 +177,7 @@ export default function CriteriaSection() {
                     setSelectedCriterion(item.id);
                   }
                 }}
-                className={`flex cursor-pointer flex-col justify-between rounded-xl border p-7 transition-all ${
+                className={`flex cursor-pointer flex-col justify-between rounded-xl border p-5 transition-all sm:p-7 ${
                   item.isPrimary ? "lg:col-span-6" : "lg:col-span-3"
                 } ${
                   isSelected
@@ -189,17 +186,16 @@ export default function CriteriaSection() {
                 }`}
               >
                 <div>
-                  {/* Baris Atas: Kode & Bobot */}
-                  <div className="flex items-center justify-between border-b border-line pb-4">
+                  <div className="flex items-center justify-between border-b border-line pb-3.5 sm:pb-4">
                     <span
-                      className={`font-mono text-xs font-semibold tracking-wider uppercase ${
+                      className={`font-mono text-[11px] font-semibold tracking-wider uppercase sm:text-xs ${
                         isSelected ? "text-accent" : "text-muted"
                       }`}
                     >
                       {item.code}
                     </span>
                     <span
-                      className={`rounded-md px-2.5 py-0.5 font-mono text-sm font-bold tabular-nums ${
+                      className={`rounded-md px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums sm:text-sm ${
                         isSelected
                           ? "bg-accent text-white"
                           : "border border-slate-200 bg-surface text-ink"
@@ -209,9 +205,8 @@ export default function CriteriaSection() {
                     </span>
                   </div>
 
-                  {/* Judul & Deskripsi */}
-                  <div className="mt-5 flex items-center gap-2.5">
-                    <h3 className="font-heading text-2xl font-bold text-ink">
+                  <div className="mt-4 flex items-center gap-2.5 sm:mt-5">
+                    <h3 className="font-heading text-xl font-bold text-ink sm:text-2xl">
                       {item.name}
                     </h3>
                     <span className="rounded border border-slate-200 bg-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-muted uppercase">
@@ -219,12 +214,11 @@ export default function CriteriaSection() {
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted sm:mt-3">
                     {item.description}
                   </p>
 
-                  {/* Sub-Indikator Penilaian */}
-                  <div className="mt-5 space-y-2 border-t border-line/80 pt-4">
+                  <div className="mt-4 space-y-2 border-t border-line/80 pt-4 sm:mt-5">
                     <p className="font-mono text-[11px] font-semibold tracking-wider text-ink uppercase">
                       Indikator yang Diukur:
                     </p>
@@ -246,12 +240,11 @@ export default function CriteriaSection() {
                   </div>
                 </div>
 
-                {/* Footer Kartu */}
-                <div className="mt-6 border-t border-line pt-4">
+                <div className="mt-5 border-t border-line pt-3.5 sm:mt-6 sm:pt-4">
                   <p className="font-mono text-[11px] font-medium text-muted">
                     {isSelected
-                      ? "● Sedang ditampilkan di inspektur rubrik"
-                      : "Klik kartu untuk melihat rubrik skala 1–5"}
+                      ? "● Ditampilkan di inspektur rubrik"
+                      : "Ketuk kartu untuk melihat rubrik skala 1–5"}
                   </p>
                 </div>
               </div>
@@ -259,40 +252,40 @@ export default function CriteriaSection() {
           })}
         </div>
 
-        {/* Panel Interaktif Inspektur Rubrik Skala Likert 1-5 */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-canvas p-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2.5">
-              <SlidersHorizontal className="h-4 w-4 text-accent" />
+        {/* Panel Inspektur Rubrik (Touch-Friendly di Mobile) */}
+        <div className="mt-5 rounded-xl border border-slate-200 bg-canvas p-4 sm:mt-6 sm:p-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3.5 border-b border-line pb-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2">
+              <SlidersHorizontal className="h-4 w-4 shrink-0 text-accent" />
               <span className="text-xs font-bold text-ink">
-                Inspektur Rubrik Skala Penilaian —{" "}
+                Inspektur Rubrik —{" "}
                 <span className="text-accent">{activeCriterion.name}</span>
               </span>
             </div>
 
-            {/* Pemilih Angka Skala 1 - 5 */}
-            <div className="flex items-center gap-1.5">
-              <span className="mr-2 font-mono text-[11px] text-muted">
+            <div className="flex items-center justify-between gap-2 sm:justify-end">
+              <span className="font-mono text-[11px] text-muted">
                 Pilih Skor:
               </span>
-              {[1, 2, 3, 4, 5].map((score) => (
-                <button
-                  key={score}
-                  type="button"
-                  onClick={() => setSelectedScore(score)}
-                  className={`flex h-7 w-7 items-center justify-center rounded-md font-mono text-xs font-bold transition-colors ${
-                    selectedScore === score
-                      ? "bg-accent text-white"
-                      : "border border-slate-200 bg-surface text-muted hover:border-ink hover:text-ink"
-                  }`}
-                >
-                  {score}
-                </button>
-              ))}
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3, 4, 5].map((score) => (
+                  <button
+                    key={score}
+                    type="button"
+                    onClick={() => setSelectedScore(score)}
+                    className={`flex h-9 w-9 items-center justify-center rounded-md font-mono text-xs font-bold transition-colors sm:h-7 sm:w-7 ${
+                      selectedScore === score
+                        ? "bg-accent text-white"
+                        : "border border-slate-200 bg-surface text-muted hover:border-ink hover:text-ink"
+                    }`}
+                  >
+                    {score}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Keterangan Rubrik Dinamis */}
           <div className="pt-4">
             <AnimatePresence mode="wait">
               <motion.div
@@ -301,16 +294,16 @@ export default function CriteriaSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18 }}
-                className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center"
               >
-                <p className="text-sm text-ink">
-                  <span className="mr-2 rounded bg-surface px-2 py-0.5 font-mono text-xs font-bold text-accent border border-slate-200">
-                    Skor {selectedScore} / 5
+                <p className="text-xs leading-relaxed text-ink sm:text-sm">
+                  <span className="mr-2 inline-block rounded border border-slate-200 bg-surface px-2 py-0.5 font-mono text-[11px] font-bold text-accent sm:text-xs">
+                    Skor {selectedScore}/5
                   </span>
                   {activeCriterion.rubric[selectedScore]}
                 </p>
                 <span className="font-mono text-xs text-muted">
-                  Nilai Ternormalisasi (rᵢⱼ):{" "}
+                  Normalisasi (rᵢⱼ):{" "}
                   <strong className="text-ink">
                     {(selectedScore / 5).toFixed(2)}
                   </strong>

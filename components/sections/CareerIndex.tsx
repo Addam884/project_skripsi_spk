@@ -17,13 +17,13 @@ interface CareerDetail {
   id: string;
   code: string;
   title: string;
+  shortTitle: string;
   tagline: string;
   summary: string;
   icon: React.ReactNode;
   focusAreas: string[];
   dailyTasks: string[];
   tools: string[];
-  // Profil kecenderungan bobot/kebutuhan kriteria (skala 1-5)
   affinity: {
     minat: number;
     potensi: number;
@@ -36,6 +36,7 @@ const CAREER_DETAILS: CareerDetail[] = [
     id: "frontend",
     code: "01",
     title: "Frontend Developer",
+    shortTitle: "Frontend",
     tagline: "Arsitektur Antarmuka & Pengalaman Pengguna",
     summary:
       "Merancang dan membangun antarmuka web maupun mobile yang interaktif, responsif, serta presisi secara visual berdasarkan desain sistem.",
@@ -43,7 +44,7 @@ const CAREER_DETAILS: CareerDetail[] = [
     focusAreas: [
       "UI/UX Implementation",
       "State Management",
-      "Web Performance & Accessibility",
+      "Web Performance",
     ],
     dailyTasks: [
       "Menerjemahkan wireframe desain menjadi komponen kode modular",
@@ -57,14 +58,15 @@ const CAREER_DETAILS: CareerDetail[] = [
     id: "backend",
     code: "02",
     title: "Backend Developer",
+    shortTitle: "Backend",
     tagline: "Logika Bisnis, API & Arsitektur Basis Data",
     summary:
       "Mengelola infrastruktur sisi server, perancangan skema basis data, keamanan autentikasi, serta efisiensi pemrosesan data berskala besar.",
     icon: <Server className="h-5 w-5" />,
     focusAreas: [
       "REST & GraphQL API",
-      "Relational & NoSQL Database",
-      "Authentication & System Security",
+      "Database Design",
+      "System Security",
     ],
     dailyTasks: [
       "Merancang struktur tabel basis data dan optimasi kueri",
@@ -78,13 +80,14 @@ const CAREER_DETAILS: CareerDetail[] = [
     id: "fullstack",
     code: "03",
     title: "Full Stack Developer",
+    shortTitle: "Full Stack",
     tagline: "Pengembangan Sistem End-to-End",
     summary:
       "Menguasai alur pengembangan aplikasi secara menyeluruh mulai dari interaksi antarmuka pengguna hingga pengelolaan server dan deployment.",
     icon: <Layers className="h-5 w-5" />,
     focusAreas: [
       "End-to-End Architecture",
-      "Frontend–Backend Integration",
+      "Frontend–Backend Sync",
       "Deployment & CI/CD",
     ],
     dailyTasks: [
@@ -99,14 +102,15 @@ const CAREER_DETAILS: CareerDetail[] = [
     id: "qa",
     code: "04",
     title: "Quality Assurance",
+    shortTitle: "QA Engineer",
     tagline: "Validasi Kualitas & Keandalan Perangkat Lunak",
     summary:
       "Memastikan setiap fitur berjalan sesuai spesifikasi melalui pengujian sistematis, skrip otomasi tes, dan pelacakan celah sebelum rilis.",
     icon: <ShieldCheck className="h-5 w-5" />,
     focusAreas: [
-      "Manual & Automated Testing",
-      "Test Plan & Scenario Design",
-      "Bug Reporting & Regression",
+      "Automated Testing",
+      "Test Scenario Design",
+      "Bug & Regression",
     ],
     dailyTasks: [
       "Menyusun skenario pengujian berdasarkan kebutuhan fungsional",
@@ -120,6 +124,7 @@ const CAREER_DETAILS: CareerDetail[] = [
     id: "system-analyst",
     code: "05",
     title: "System Analyst",
+    shortTitle: "System Analyst",
     tagline: "Pemodelan Sistem & Jembatan Kebutuhan Bisnis",
     summary:
       "Menerjemahkan kebutuhan pengguna dan alur proses bisnis menjadi spesifikasi teknis yang terstruktur bagi tim pengembang.",
@@ -127,7 +132,7 @@ const CAREER_DETAILS: CareerDetail[] = [
     focusAreas: [
       "Requirement Gathering",
       "UML & Flow Modeling",
-      "Technical Specification",
+      "Technical Spec",
     ],
     dailyTasks: [
       "Menganalisis alur kerja pengguna dan mengidentifikasi masalah sistem",
@@ -148,16 +153,16 @@ export default function CareerIndex() {
   return (
     <section
       id="jalur-karier"
-      className="border-t border-line bg-canvas py-20 lg:py-28"
+      className="border-t border-line bg-canvas py-16 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header Section */}
-        <div className="grid grid-cols-1 gap-4 pb-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-3 pb-8 sm:pb-12 lg:grid-cols-12 lg:items-end lg:gap-4">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-semibold tracking-widest text-accent uppercase">
               ALTERNATIF KEPUTUSAN
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold text-ink sm:text-4xl">
+            <h2 className="mt-2 font-heading text-2xl font-bold text-ink sm:text-4xl">
               Indeks Jalur Karier
             </h2>
           </div>
@@ -170,10 +175,32 @@ export default function CareerIndex() {
           </div>
         </div>
 
-        {/* Split View: Daftar Kiri (5 kolom) & Panel Detail Kanan (7 kolom) */}
+        {/* Mobile Horizontal Tabs (< lg) */}
+        <div className="-mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:hidden">
+          {CAREER_DETAILS.map((career) => {
+            const isSelected = career.id === selectedId;
+            return (
+              <button
+                key={career.id}
+                type="button"
+                onClick={() => setSelectedId(career.id)}
+                className={`flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-all ${
+                  isSelected
+                    ? "border-accent bg-accent text-white shadow-xs"
+                    : "border-line bg-surface text-slate-700 hover:border-slate-300"
+                }`}
+              >
+                <span className="font-mono opacity-80">{career.code}</span>
+                <span>{career.shortTitle}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Split View Desktop & Detail Card */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Kolom Kiri: Navigasi Daftar Peran */}
-          <div className="space-y-2.5 lg:col-span-5">
+          {/* Kolom Kiri Desktop (hidden di mobile karena sudah pakai horizontal tabs) */}
+          <div className="hidden space-y-2.5 lg:col-span-5 lg:block">
             {CAREER_DETAILS.map((career) => {
               const isSelected = career.id === selectedId;
 
@@ -227,7 +254,7 @@ export default function CareerIndex() {
 
           {/* Kolom Kanan: Kartu Profil Spesialisasi Dinamis */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200/90 bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-200/90 bg-surface p-5 sm:p-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCareer.id}
@@ -237,22 +264,21 @@ export default function CareerIndex() {
                   transition={{ duration: 0.2 }}
                 >
                   {/* Header Kartu Detail */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
+                  <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:flex-wrap sm:items-start sm:pb-6">
                     <div className="flex items-center gap-3.5">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-accent sm:h-11 sm:w-11">
                         {activeCareer.icon}
                       </div>
                       <div>
-                        <span className="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+                        <span className="font-mono text-[10px] font-semibold tracking-wider text-accent uppercase sm:text-[11px]">
                           ALTERNATIF {activeCareer.code}
                         </span>
-                        <h3 className="font-heading text-2xl font-bold text-ink">
+                        <h3 className="font-heading text-xl font-bold text-ink sm:text-2xl">
                           {activeCareer.title}
                         </h3>
                       </div>
                     </div>
 
-                    {/* Tag Fokus Utama */}
                     <div className="flex flex-wrap gap-1.5">
                       {activeCareer.focusAreas.map((area) => (
                         <span
@@ -265,14 +291,12 @@ export default function CareerIndex() {
                     </div>
                   </div>
 
-                  {/* Deskripsi Peran */}
-                  <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
                     {activeCareer.summary}
                   </p>
 
-                  {/* Grid 2 Kolom: Aktivitas Utama & Profil Afinitas Kriteria */}
-                  <div className="mt-6 grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-12">
-                    {/* Aktivitas Harian (7 kolom) */}
+                  {/* Aktivitas & Afinitas */}
+                  <div className="mt-5 grid grid-cols-1 gap-5 border-t border-line pt-5 sm:mt-6 sm:grid-cols-12 sm:gap-6 sm:pt-6">
                     <div className="sm:col-span-7">
                       <p className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
                         Cakupan Tanggung Jawab:
@@ -290,7 +314,6 @@ export default function CareerIndex() {
                       </ul>
                     </div>
 
-                    {/* Profil Kecenderungan Kriteria (5 kolom) */}
                     <div className="rounded-xl border border-line bg-canvas p-4 sm:col-span-5">
                       <p className="font-mono text-[11px] font-semibold tracking-wider text-ink uppercase">
                         Profil Afinitas Kriteria
@@ -329,11 +352,11 @@ export default function CareerIndex() {
                     </div>
                   </div>
 
-                  {/* Footer Tools / Ekosistem */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                  {/* Footer Tools */}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 sm:mt-6">
                     <div className="flex items-center gap-2 text-xs font-semibold text-muted">
                       <Wrench className="h-3.5 w-3.5 text-accent" />
-                      <span>Ekosistem & Tools Umum:</span>
+                      <span>Ekosistem & Tools:</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {activeCareer.tools.map((tool) => (
